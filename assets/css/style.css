@@ -64,11 +64,17 @@ body {
 }
 
 .btn-primary:hover,
-.btn-primary:focus,
-.btn-primary:active {
-    background-color: var(--kf-teal-medium);
-    border-color: var(--kf-teal-medium);
+.btn-primary:focus {
+    background-color: #095252;
+    border-color: #095252;
     color: #ffffff;
+}
+
+/* Couleur verte du calendrier du logo au clic */
+.btn-primary:active {
+    background-color: var(--kf-teal-medium) !important;
+    border-color: var(--kf-teal-medium) !important;
+    color: #ffffff !important;
 }
 
 /* Surcharge Bootstrap — bouton secondary (amber) */
