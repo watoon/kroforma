@@ -1,0 +1,529 @@
+/* ============================================================
+   KRÖFORMA — style.css
+   Personnalisations par-dessus Bootstrap 5
+   Bootstrap gère : grille, boutons, formulaires, tableaux, alertes
+   Ce fichier gère : couleurs, sidebar, badges statuts, login
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Import Google Fonts — typographie du projet
+   ------------------------------------------------------------ */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap');
+
+/* ------------------------------------------------------------
+   Variables CSS — surcharge des variables Bootstrap 5
+   ------------------------------------------------------------ */
+:root {
+    /* Couleurs principales Kröforma */
+    --kf-teal-dark:     #0d6e6e;
+    --kf-teal-medium:   #2a9d8f;
+    --kf-teal-light:    #e1f5ee;
+    --kf-amber:         #e07b00;
+    --kf-amber-light:   #fff3e0;
+
+    /* Surcharge des couleurs Bootstrap */
+    --bs-primary:       #0d6e6e;
+    --bs-primary-rgb:   13, 110, 110;
+    --bs-secondary:     #e07b00;
+    --bs-secondary-rgb: 224, 123, 0;
+
+    /* Interface */
+    --kf-sidebar-bg:    #0f2027;
+    --kf-sidebar-text:  #a8c5bb;
+    --kf-sidebar-w:     240px;
+    --kf-body-bg:       #f4f6f8;
+
+    /* Typographie */
+    --bs-font-sans-serif: 'DM Sans', sans-serif;
+    --kf-font-display:    'DM Serif Display', serif;
+
+    /* Surcharge Bootstrap border-radius */
+    --bs-border-radius:    8px;
+    --bs-border-radius-lg: 12px;
+    --bs-border-radius-xl: 16px;
+}
+
+/* ------------------------------------------------------------
+   Base — application des variables globales
+   ------------------------------------------------------------ */
+body {
+    /* Fond général de l'application */
+    background-color: var(--kf-body-bg);
+    font-family: var(--bs-font-sans-serif);
+}
+
+/* ------------------------------------------------------------
+   Surcharge Bootstrap — bouton primary (teal)
+   ------------------------------------------------------------ */
+.btn-primary {
+    background-color: var(--kf-teal-dark);
+    border-color: var(--kf-teal-dark);
+    color: #ffffff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: var(--kf-teal-medium);
+    border-color: var(--kf-teal-medium);
+    color: #ffffff;
+}
+
+/* Surcharge Bootstrap — bouton secondary (amber) */
+.btn-secondary {
+    background-color: var(--kf-amber);
+    border-color: var(--kf-amber);
+    color: #ffffff;
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+    background-color: #c56d00;
+    border-color: #c56d00;
+    color: #ffffff;
+}
+
+/* ------------------------------------------------------------
+   Surcharge Bootstrap — focus inputs (anneau teal)
+   ------------------------------------------------------------ */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--kf-teal-dark);
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 110, 0.20);
+}
+
+/* ------------------------------------------------------------
+   Surcharge Bootstrap — liens
+   ------------------------------------------------------------ */
+a {
+    color: var(--kf-teal-dark);
+}
+
+a:hover {
+    color: var(--kf-teal-medium);
+}
+
+/* ------------------------------------------------------------
+   Surcharge Bootstrap — tableau
+   ------------------------------------------------------------ */
+.table thead th {
+    /* En-tête de tableau avec fond léger */
+    background-color: var(--kf-body-bg);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6c757d;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.table tbody tr:hover {
+    /* Survol des lignes avec couleur teal légère */
+    background-color: var(--kf-teal-light);
+}
+
+/* ------------------------------------------------------------
+   Badges de statut — formations (non natifs Bootstrap)
+   Bootstrap gère la forme — on surcharge uniquement les couleurs
+   ------------------------------------------------------------ */
+
+/* Statut : En préparation */
+.badge-draft {
+    background-color: #f0f0f0 !important;
+    color: #666666 !important;
+}
+
+/* Statut : En cours */
+.badge-ongoing {
+    background-color: var(--kf-teal-light) !important;
+    color: var(--kf-teal-dark) !important;
+}
+
+/* Statut : Terminée */
+.badge-closed {
+    background-color: var(--kf-amber-light) !important;
+    color: var(--kf-amber) !important;
+}
+
+/* ------------------------------------------------------------
+   Cartes — surcharge Bootstrap card
+   ------------------------------------------------------------ */
+.card {
+    border: 1px solid #e9ecef;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border-radius: var(--bs-border-radius-lg);
+}
+
+.card-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e9ecef;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* Carte statistique — tableau de bord */
+.stat-card {
+    border-radius: var(--bs-border-radius-lg);
+    padding: 20px;
+    background-color: #ffffff;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    transition: box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+}
+
+/* Icône dans les cartes statistiques */
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--bs-border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.stat-icon.teal  { background-color: var(--kf-teal-light); color: var(--kf-teal-dark); }
+.stat-icon.amber { background-color: var(--kf-amber-light); color: var(--kf-amber); }
+
+.stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-top: 2px;
+}
+
+/* ------------------------------------------------------------
+   Sidebar — non géré par Bootstrap
+   ------------------------------------------------------------ */
+.sidebar {
+    width: var(--kf-sidebar-w);
+    background-color: var(--kf-sidebar-bg);
+    color: var(--kf-sidebar-text);
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 1030;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    transition: transform 0.3s ease;
+}
+
+/* Logo dans la sidebar */
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 22px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    text-decoration: none;
+}
+
+.sidebar-logo img {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+}
+
+.sidebar-logo span {
+    font-family: var(--kf-font-display);
+    font-size: 1.3rem;
+    color: #ffffff;
+}
+
+/* Navigation dans la sidebar */
+.sidebar-nav {
+    padding: 12px 0;
+    flex: 1;
+}
+
+/* Label de groupe de navigation */
+.nav-group-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.25);
+    padding: 14px 20px 4px;
+}
+
+/* Lien de navigation dans la sidebar */
+.sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    color: var(--kf-sidebar-text);
+    font-size: 0.88rem;
+    font-weight: 400;
+    border-radius: 0;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.sidebar .nav-link:hover {
+    color: #ffffff;
+    background-color: rgba(255,255,255,0.06);
+}
+
+/* Lien actif dans la sidebar */
+.sidebar .nav-link.active {
+    color: #ffffff;
+    background-color: rgba(13,110,110,0.35);
+    font-weight: 600;
+}
+
+/* Barre verticale teal sur le lien actif */
+.sidebar .nav-link.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 3px;
+    background-color: var(--kf-teal-medium);
+    border-radius: 0 2px 2px 0;
+}
+
+/* Icônes Bootstrap Icons dans les liens */
+.sidebar .nav-link i {
+    width: 18px;
+    text-align: center;
+    opacity: 0.75;
+}
+
+.sidebar .nav-link.active i {
+    opacity: 1;
+}
+
+/* Séparateur dans la sidebar */
+.sidebar-divider {
+    height: 1px;
+    background-color: rgba(255,255,255,0.08);
+    margin: 6px 20px;
+}
+
+/* Zone utilisateur en bas de la sidebar */
+.sidebar-user {
+    padding: 14px 20px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Avatar initiales utilisateur */
+.sidebar-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: var(--kf-teal-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.sidebar-user-name {
+    font-size: 0.85rem;
+    color: #ffffff;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar-user-role {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.35);
+}
+
+/* Bouton déconnexion */
+.sidebar-logout {
+    color: rgba(255,255,255,0.35);
+    transition: color 0.2s ease;
+    text-decoration: none;
+}
+
+.sidebar-logout:hover {
+    color: #ff6b6b;
+}
+
+/* ------------------------------------------------------------
+   Layout principal — contenu à droite de la sidebar
+   ------------------------------------------------------------ */
+.main-content {
+    /* Décalage égal à la largeur de la sidebar */
+    margin-left: var(--kf-sidebar-w);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Topbar — barre du haut */
+.topbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e9ecef;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    justify-content: space-between;
+}
+
+.topbar-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1a1a2e;
+}
+
+/* Bouton hamburger — mobile uniquement */
+.topbar-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #1a1a2e;
+    font-size: 1.2rem;
+    padding: 4px 8px;
+}
+
+/* Zone de contenu des pages */
+.page-content {
+    padding: 24px;
+    flex: 1;
+}
+
+/* Titre de page avec police display */
+.page-title {
+    font-family: var(--kf-font-display);
+    font-size: 1.5rem;
+    color: #1a1a2e;
+    margin-bottom: 2px;
+}
+
+.page-subtitle {
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+/* ------------------------------------------------------------
+   Page login — sans sidebar
+   Bootstrap gère le formulaire — on personnalise le fond et la carte
+   ------------------------------------------------------------ */
+.login-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f2027 0%, #0d6e6e 60%, #2a9d8f 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background-color: #ffffff;
+    border-radius: var(--bs-border-radius-xl);
+    padding: 36px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.login-brand {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.login-brand img {
+    width: 90px;
+    height: 90px;
+    margin-bottom: 12px;
+}
+
+.login-brand h1 {
+    font-family: var(--kf-font-display);
+    font-size: 1.7rem;
+    color: var(--kf-teal-dark);
+}
+
+.login-brand p {
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+/* Lien bas de page login */
+.login-footer-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+.login-footer-link a {
+    color: var(--kf-amber);
+    font-weight: 600;
+}
+
+/* ------------------------------------------------------------
+   Overlay sidebar — mobile uniquement
+   ------------------------------------------------------------ */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 1029;
+}
+
+.sidebar-overlay.show {
+    display: block;
+}
+
+/* ------------------------------------------------------------
+   RESPONSIVE — Mobile (max 768px)
+   ------------------------------------------------------------ */
+@media (max-width: 768px) {
+
+    /* Sidebar cachée sur mobile — sort à gauche */
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    /* Sidebar ouverte via JS — classe ajoutée par app.js */
+    .sidebar.show {
+        transform: translateX(0);
+    }
+
+    /* Contenu prend toute la largeur sur mobile */
+    .main-content {
+        margin-left: 0;
+    }
+
+    /* Bouton hamburger visible sur mobile */
+    .topbar-toggle {
+        display: block;
+    }
+
+    /* Padding réduit sur mobile */
+    .page-content {
+        padding: 16px;
+    }
+}

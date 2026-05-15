@@ -1,0 +1,177 @@
+# ============================================================
+# .cursorrules — Projet Kröforma
+# Application web pour formateurs indépendants
+# RNCP37873 — Concepteur Développeur d'Applications
+# ============================================================
+
+# ------------------------------------------------------------
+# IDENTITÉ DU PROJET
+# ------------------------------------------------------------
+
+# Kröforma est une application web destinée aux formateurs indépendants.
+# Elle centralise la gestion des clients, des formations et des stagiaires,
+# et intègre un agent IA qui génère automatiquement les programmes pédagogiques.
+#
+# Tagline : "La formation, structurée et tracée."
+#
+# Utilisateur cible : formateur indépendant (auto-entrepreneur, EURL, SASU)
+# qui gère seul ses clients, ses formations et ses stagiaires.
+
+# ------------------------------------------------------------
+# STACK TECHNIQUE — NE PAS EN DÉROGER
+# ------------------------------------------------------------
+
+# - Back-end   : PHP natif (PDO, cURL) — aucun framework (pas de Laravel, Symfony)
+# - Base de données : MySQL — 10 tables relationnelles
+# - Front-end  : HTML5, CSS3, JavaScript minimal (pas de React, Vue, Angular)
+# - Agent IA   : API Claude (Anthropic) — modèle claude-sonnet-4-20250514
+# - Export PDF : Bibliothèque DOMPDF
+# - Versioning : Git + GitHub
+# - Déploiement : Vercel ou serveur existant
+
+# ------------------------------------------------------------
+# ARCHITECTURE 3 COUCHES — STRICTEMENT SÉPARÉE
+# ------------------------------------------------------------
+
+# PRÉSENTATION → HTML/CSS/JS     (ce que l'utilisateur voit)
+# MÉTIER        → PHP             (logique, appels IA, génération PDF)
+# DONNÉES       → MySQL           (persistance — 10 tables)
+#
+# Chaque couche est indépendante.
+# Le PHP ne contient pas de HTML mélangé au code métier.
+# Les requêtes SQL sont toutes dans la couche données (fichiers dédiés).
+
+# ------------------------------------------------------------
+# SCHÉMA DES 10 TABLES MYSQL
+# ------------------------------------------------------------
+
+# users              -- Authentification du formateur
+# clients            -- Entreprises clientes
+# formations         -- Les formations du formateur
+# stagiaires         -- Les participants
+# inscriptions       -- Liaison stagiaires ↔ formations
+# sessions           -- Demi-journées de formation
+# presences          -- Présent/Absent par session
+# programmes         -- Contenu JSON généré par IA
+# veilles            -- Sujets de veille thématique
+# resultats_veille   -- Synthèses IA générées
+
+# ------------------------------------------------------------
+# RÈGLES DE SÉCURITÉ OBLIGATOIRES (OWASP)
+# ------------------------------------------------------------
+
+# 1. Injection SQL     → Toujours PDO avec requêtes préparées (jamais de concaténation)
+# 2. Mots de passe     → Hachage bcrypt uniquement — password_hash() / password_verify()
+# 3. XSS               → htmlspecialchars() sur TOUS les outputs HTML sans exception
+# 4. Clé API           → Stockée dans .env — jamais dans le code source
+# 5. Accès non autorisé → Vérifier $_SESSION['user_id'] en haut de chaque page
+# 6. Sessions          → session_regenerate_id(true) après chaque login réussi
+# 7. IDOR              → Filtrer par user_id sur toutes les requêtes SELECT/UPDATE/DELETE
+
+# ------------------------------------------------------------
+# RÈGLES DE COMMENTAIRES — OBLIGATOIRES DANS TOUT LE CODE
+# ------------------------------------------------------------
+
+# Chaque bloc logique doit avoir un commentaire en français au-dessus.
+# Le commentaire explique CE QUE fait le code, pas comment il le fait.
+# Format : // Action — contexte
+#
+# Exemples corrects :
+# // Démarrage de la session utilisateur
+# // Vérification de la session — redirection si non connecté
+# // Récupération des formations du formateur connecté
+# // Insertion du nouveau client en base de données
+# // Appel API Claude — génération du programme pédagogique
+# // Validation du JSON retourné par l'IA avant insertion
+# // Export PDF — feuille d'émargement via DOMPDF
+# // Protection XSS — échappement des données avant affichage
+#
+# Règles :
+# - Un commentaire par bloc logique (pas sur chaque ligne)
+# - Toutes les fonctions ont un commentaire de description au-dessus
+# - Les requêtes SQL complexes ont un commentaire explicatif
+# - Langue : français uniquement
+
+# ------------------------------------------------------------
+# SCHÉMA PHP UNIVERSEL — À APPLIQUER SUR CHAQUE PAGE
+# ------------------------------------------------------------
+
+# <?php
+# // Démarrage de la session utilisateur
+# session_start();
+#
+# // Vérification de la session — redirection si non connecté
+# if (!isset($_SESSION['user_id'])) {
+#     header('Location: login.php');
+#     exit;
+# }
+#
+# // Inclusion du fichier de connexion à la base de données
+# require 'connexion.php';
+#
+# // Traitement du formulaire si soumis
+# if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+#     // Insertion sécurisée via requête préparée PDO
+#     $stmt = $pdo->prepare("INSERT INTO table (col1, col2) VALUES (?, ?)");
+#     $stmt->execute([$_POST['col1'], $_POST['col2']]);
+# }
+#
+# // Récupération des données filtrées par l'utilisateur connecté
+# $stmt = $pdo->prepare("SELECT * FROM table WHERE user_id = ?");
+# $stmt->execute([$_SESSION['user_id']]);
+# $data = $stmt->fetchAll();
+#
+# // Affichage des données avec protection XSS
+# foreach ($data as $item) {
+#     echo "<tr><td>" . htmlspecialchars($item['col1']) . "</td></tr>";
+# }
+# ?>
+
+# ------------------------------------------------------------
+# FONCTION CURL — APPEL API CLAUDE
+# ------------------------------------------------------------
+
+# function appelerClaudeIA($prompt) {
+#     // Initialisation de la requête cURL vers l'API Claude
+#     $ch = curl_init("https://api.anthropic.com/v1/messages");
+#     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+#     curl_setopt($ch, CURLOPT_POST, true);
+#
+#     // Définition des headers — clé API chargée depuis .env
+#     curl_setopt($ch, CURLOPT_HTTPHEADER, [
+#         "x-api-key: " . $_ENV['CLAUDE_API_KEY'],
+#         "anthropic-version: 2023-06-01",
+#         "Content-Type: application/json"
+#     ]);
+#
+#     // Construction du corps de la requête JSON
+#     curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
+#         "model"      => "claude-sonnet-4-20250514",
+#         "max_tokens" => 1000,
+#         "messages"   => [["role" => "user", "content" => $prompt]]
+#     ]));
+#
+#     // Exécution de la requête et décodage de la réponse
+#     $reponse = json_decode(curl_exec($ch), true);
+#     curl_close($ch);
+#
+#     // Validation de la réponse avant retour — fallback si erreur API
+#     if (json_last_error() === JSON_ERROR_NONE && isset($reponse['content'][0]['text'])) {
+#         return $reponse['content'][0]['text'];
+#     }
+#     return null;
+# }
+
+# ------------------------------------------------------------
+# INSTRUCTIONS GÉNÉRALES POUR CURSOR
+# ------------------------------------------------------------
+
+# - Répondre et commenter en français uniquement
+# - Ne jamais utiliser de framework PHP (Laravel, Symfony, CodeIgniter)
+# - Ne jamais utiliser de framework JS (React, Vue, Angular)
+# - Ne jamais stocker la clé API Claude dans le code — utiliser .env
+# - Ne jamais concaténer des variables dans les requêtes SQL
+# - Toujours valider et échapper les données avant affichage ou insertion
+# - Toujours prévoir un message d'erreur si l'API Claude ne répond pas
+# - Garder le code simple, lisible et accessible pour un développeur débutant
+# - Privilegier des solutions en moins de 50 lignes par fichier si possible
