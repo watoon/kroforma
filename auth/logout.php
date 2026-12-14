@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-// KRÖFORMA — auth/logout.php
+// KROFORMA — auth/logout.php
 // Déconnexion du formateur — destruction complète de la session
 // ============================================================
  

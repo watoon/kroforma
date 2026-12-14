@@ -1,227 +1,534 @@
 /* ============================================================
-   KRÖFORMA — style.css
-   Personnalisations par-dessus Bootstrap 5
+   KROFORMA — style.css
+   Charte graphique v2 — personnalisations par-dessus Bootstrap 5
    Unités : rem pour typographie, espacements et layout
-   Exception : box-shadow en px (effets décoratifs)
+   Exception : box-shadow et bordures fines en px
    Base : 1rem = 16px (base navigateur par défaut)
+   Grille d'espacement : multiples de 8px (0.5rem)
+   Accessibilité : contrastes WCAG 2.1 AA, cibles de 44px minimum
    ============================================================ */
 
 /* ------------------------------------------------------------
-   Import Google Fonts — typographie du projet
+   Import Google Fonts — Roboto (interface) et Roboto Mono (données)
    ------------------------------------------------------------ */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500&display=swap');
 
 /* ------------------------------------------------------------
-   Variables CSS — surcharge des variables Bootstrap 5
+   Variables CSS — charte Kroforma et surcharge de Bootstrap 5
    ------------------------------------------------------------ */
 :root {
-    /* Couleurs principales Kröforma */
-    --kf-teal-dark:     #0d6e6e;
-    --kf-teal-medium:   #2a9d8f;
-    --kf-teal-light:    #e1f5ee;
-    --kf-amber:         #e07b00;
-    --kf-amber-light:   #fff3e0;
+    /* Couleurs de marque */
+    --kf-primaire:        #09676C;   /* Vert canard — boutons, liens, sélection */
+    --kf-primaire-fonce:  #0B4F53;   /* Survol et état actif */
+    --kf-secondaire:      #20998C;   /* Aplats et pictogrammes — jamais de petit texte */
+    --kf-accent:          #ED6D10;   /* Orange — texte foncé #13282B, jamais blanc */
+    --kf-teinte:          #E2EFF0;   /* Fond de sélection léger */
+    --kf-anneau-focus:    #CFE3E4;   /* Halo autour des champs actifs */
 
-    /* Surcharge des couleurs Bootstrap */
-    --bs-primary:       #0d6e6e;
-    --bs-primary-rgb:   13, 110, 110;
-    --bs-secondary:     #e07b00;
-    --bs-secondary-rgb: 224, 123, 0;
+    /* Texte, bordures et fonds */
+    --kf-texte:           #13282B;
+    --kf-texte-second:    #5B6B6E;
+    --kf-bordure:         #DADDE0;
+    --kf-bordure-champ:   #7A8791;
+    --kf-fond-zone:       #F4F6F7;
+    --kf-blanc:           #FFFFFF;
+
+    /* Couleurs d'état — texte / fond / pastille */
+    --kf-succes:          #166534;  --kf-succes-fond:  #E7F5EC;  --kf-succes-point:  #1F8A4C;
+    --kf-alerte:          #9A4508;  --kf-alerte-fond:  #FDEBDD;  --kf-alerte-point:  #ED6D10;
+    --kf-erreur:          #B42318;  --kf-erreur-fond:  #FDECEA;  --kf-erreur-point:  #D92D20;
+    --kf-info:            #1849A9;  --kf-info-fond:    #E8F0FE;  --kf-info-point:    #2E6BE6;
+    --kf-neutre:          #475467;  --kf-neutre-fond:  #EEF0F2;  --kf-neutre-point:  #7A8791;
 
     /* Interface */
-    --kf-sidebar-bg:    #0f2027;
-    --kf-sidebar-text:  #a8c5bb;
-    --kf-sidebar-w:     15rem;       /* 240px */
-    --kf-body-bg:       #f4f6f8;
+    --kf-sidebar-w:       15rem;     /* 240px */
+    --kf-topbar-h:        4.5rem;    /* 72px */
+    --kf-champ-h:         2.75rem;   /* 44px — cible tactile minimale */
 
     /* Typographie */
-    --bs-font-sans-serif: 'DM Sans', sans-serif;
-    --kf-font-display:    'DM Serif Display', serif;
+    --kf-police:          'Roboto', Arial, sans-serif;
+    --kf-police-mono:     'Roboto Mono', 'Courier New', monospace;
 
-    /* Surcharge Bootstrap border-radius en rem */
-    --bs-border-radius:    0.5rem;   /* 8px */
-    --bs-border-radius-lg: 0.75rem; /* 12px */
-    --bs-border-radius-xl: 1rem;    /* 16px */
+    /* Arrondis */
+    --kf-rayon:           0.375rem;  /* 6px — boutons, champs, alertes */
+    --kf-rayon-carte:     0.75rem;   /* 12px — cartes, tableaux, modales */
+
+    /* Surcharge des variables Bootstrap */
+    --bs-primary:            #09676C;
+    --bs-primary-rgb:        9, 103, 108;
+    --bs-secondary:          #5B6B6E;
+    --bs-secondary-rgb:      91, 107, 110;
+    --bs-success:            #166534;
+    --bs-danger:             #B42318;
+    --bs-warning:            #9A4508;
+    --bs-info:               #1849A9;
+    --bs-body-font-family:   var(--kf-police);
+    --bs-font-sans-serif:    var(--kf-police);
+    --bs-font-monospace:     var(--kf-police-mono);
+    --bs-body-color:         #13282B;
+    --bs-body-bg:            #F4F6F7;
+    --bs-secondary-color:    #5B6B6E;
+    --bs-border-color:       #DADDE0;
+    --bs-link-color:         #09676C;
+    --bs-link-color-rgb:     9, 103, 108;
+    --bs-link-hover-color:   #0B4F53;
+    --bs-link-hover-color-rgb: 11, 79, 83;
+    --bs-border-radius:      0.375rem;  /* 6px */
+    --bs-border-radius-sm:   0.375rem;  /* 6px */
+    --bs-border-radius-lg:   0.75rem;   /* 12px */
+    --bs-border-radius-xl:   0.75rem;   /* 12px */
+    --bs-focus-ring-color:   rgba(9, 103, 108, 0.25);
 }
 
 /* ------------------------------------------------------------
    Base — application des variables globales
    ------------------------------------------------------------ */
 body {
-    /* Fond général de l'application */
-    background-color: var(--kf-body-bg);
-    font-family: var(--bs-font-sans-serif);
-    font-size: 1rem; /* 16px */
+    background-color: var(--kf-fond-zone);
+    color: var(--kf-texte);
+    font-family: var(--kf-police);
+    font-size: 1rem;        /* 16px */
+    line-height: 1.5;
+}
+
+/* Hiérarchie des titres — Roboto gras, couleur texte principale */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--kf-police);
+    color: var(--kf-texte);
+    font-weight: 700;
+}
+
+h1 { font-size: 2rem;    line-height: 2.5rem; }   /* 32/40 */
+h2 { font-size: 1.5rem;  line-height: 2rem; }     /* 24/32 */
+h3 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 500; }  /* 20/28 */
+
+/* Données chiffrées et références — Roboto Mono */
+.mono,
+code {
+    font-family: var(--kf-police-mono);
+    font-weight: 500;
+}
+
+/* Texte secondaire Bootstrap aligné sur la charte */
+.text-muted,
+.text-secondary {
+    color: var(--kf-texte-second) !important;
+}
+
+/* Focus clavier visible sur tous les éléments interactifs */
+:focus-visible {
+    outline: 2px solid var(--kf-primaire);
+    outline-offset: 2px;
 }
 
 /* ------------------------------------------------------------
-   Surcharge Bootstrap — bouton primary (teal)
-   ------------------------------------------------------------ */
-.btn-primary {
-    background-color: var(--kf-teal-dark);
-    border-color: var(--kf-teal-dark);
-    color: #ffffff;
-}
-
-.btn-primary:hover,
-.btn-primary:focus {
-    background-color: #095252;
-    border-color: #095252;
-    color: #ffffff;
-}
-
-/* Couleur verte du calendrier du logo au clic */
-.btn-primary:active {
-    background-color: var(--kf-teal-medium) !important;
-    border-color: var(--kf-teal-medium) !important;
-    color: #ffffff !important;
-}
-
-/* Surcharge Bootstrap — bouton secondary (amber) */
-.btn-secondary {
-    background-color: var(--kf-amber);
-    border-color: var(--kf-amber);
-    color: #ffffff;
-}
-
-.btn-secondary:hover,
-.btn-secondary:focus {
-    background-color: #c56d00;
-    border-color: #c56d00;
-    color: #ffffff;
-}
-
-/* ------------------------------------------------------------
-   Surcharge Bootstrap — focus inputs (anneau teal)
-   ------------------------------------------------------------ */
-.form-control:focus,
-.form-select:focus {
-    border-color: var(--kf-teal-dark);
-    box-shadow: 0 0 0 0.25rem rgba(13, 110, 110, 0.20);
-}
-
-/* ------------------------------------------------------------
-   Surcharge Bootstrap — liens
+   Liens — soulignés pour rester repérables sans la couleur
    ------------------------------------------------------------ */
 a {
-    color: var(--kf-teal-dark);
+    color: var(--kf-primaire);
+    text-underline-offset: 0.1875rem; /* 3px */
 }
 
 a:hover {
-    color: var(--kf-teal-medium);
+    color: var(--kf-primaire-fonce);
+    text-decoration-thickness: 2px;
 }
 
 /* ------------------------------------------------------------
-   Surcharge Bootstrap — tableau
+   Boutons — hauteur 44px, rayon 6px, Roboto Medium 15px
    ------------------------------------------------------------ */
+.btn {
+    min-height: var(--kf-champ-h);
+    padding: 0 1.25rem;     /* 0 20px */
+    border-radius: var(--kf-rayon);
+    font-family: var(--kf-police);
+    font-size: 0.9375rem;   /* 15px */
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;            /* 8px */
+}
+
+/* Bouton principal — fond vert canard, texte blanc */
+.btn-primary {
+    --bs-btn-bg:                  #09676C;
+    --bs-btn-border-color:        #09676C;
+    --bs-btn-color:               #FFFFFF;
+    --bs-btn-hover-bg:            #0B4F53;
+    --bs-btn-hover-border-color:  #0B4F53;
+    --bs-btn-hover-color:         #FFFFFF;
+    --bs-btn-active-bg:           #0B4F53;
+    --bs-btn-active-border-color: #0B4F53;
+    --bs-btn-active-color:        #FFFFFF;
+    --bs-btn-focus-shadow-rgb:    9, 103, 108;
+}
+
+/* Bouton secondaire — fond blanc, bordure et texte vert canard */
+.btn-secondary,
+.btn-outline-primary {
+    --bs-btn-bg:                  #FFFFFF;
+    --bs-btn-border-color:        #09676C;
+    --bs-btn-color:               #09676C;
+    --bs-btn-hover-bg:            #E2EFF0;
+    --bs-btn-hover-border-color:  #0B4F53;
+    --bs-btn-hover-color:         #0B4F53;
+    --bs-btn-active-bg:           #E2EFF0;
+    --bs-btn-active-border-color: #0B4F53;
+    --bs-btn-active-color:        #0B4F53;
+    --bs-btn-focus-shadow-rgb:    9, 103, 108;
+}
+
+/* Bouton d'accent — orange, texte foncé (jamais blanc sur orange) */
+.btn-accent,
+.btn-warning {
+    --bs-btn-bg:                  #ED6D10;
+    --bs-btn-border-color:        #ED6D10;
+    --bs-btn-color:               #13282B;
+    --bs-btn-hover-bg:            #D45F0B;
+    --bs-btn-hover-border-color:  #D45F0B;
+    --bs-btn-hover-color:         #13282B;
+    --bs-btn-active-bg:           #D45F0B;
+    --bs-btn-active-border-color: #D45F0B;
+    --bs-btn-active-color:        #13282B;
+}
+
+/* Bouton de suppression — rouge erreur, texte blanc */
+.btn-danger {
+    --bs-btn-bg:                  #B42318;
+    --bs-btn-border-color:        #B42318;
+    --bs-btn-color:               #FFFFFF;
+    --bs-btn-hover-bg:            #912018;
+    --bs-btn-hover-border-color:  #912018;
+    --bs-btn-hover-color:         #FFFFFF;
+    --bs-btn-active-bg:           #912018;
+    --bs-btn-active-border-color: #912018;
+}
+
+/* Bouton lien — action tertiaire soulignée */
+.btn-link {
+    --bs-btn-color:       #09676C;
+    --bs-btn-hover-color: #0B4F53;
+    text-decoration: underline;
+    text-underline-offset: 0.1875rem;
+    padding: 0 0.5rem;
+}
+
+/* Bouton désactivé — gris neutre, contraste lisible */
+.btn:disabled,
+.btn.disabled {
+    background-color: var(--kf-neutre-fond);
+    border-color: var(--kf-bordure);
+    color: #6B7A7E;
+    opacity: 1;
+}
+
+/* Petit bouton — actions dans les tableaux */
+.btn-sm {
+    min-height: 2.25rem;    /* 36px */
+    padding: 0 0.875rem;    /* 0 14px */
+    font-size: 0.875rem;    /* 14px */
+}
+
+/* ------------------------------------------------------------
+   Formulaires — champs 44px, bordure #7A8791, focus vert canard
+   ------------------------------------------------------------ */
+.form-label {
+    font-size: 0.875rem;    /* 14px */
+    line-height: 1.25rem;   /* 20px */
+    font-weight: 500;
+    color: var(--kf-texte);
+    margin-bottom: 0.375rem; /* 6px */
+}
+
+.form-control,
+.form-select {
+    min-height: var(--kf-champ-h);
+    border: 1px solid var(--kf-bordure-champ);
+    border-radius: var(--kf-rayon);
+    font-family: var(--kf-police);
+    font-size: 1rem;        /* 16px — évite le zoom automatique sur mobile */
+    color: var(--kf-texte);
+    background-color: var(--kf-blanc);
+}
+
+.form-control::placeholder {
+    color: #6B7A7E;
+}
+
+.form-control:hover,
+.form-select:hover {
+    border-color: var(--kf-texte);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--kf-primaire);
+    box-shadow: 0 0 0 1px var(--kf-primaire), 0 0 0 4px var(--kf-anneau-focus);
+}
+
+/* Champ en erreur — bordure rouge doublée */
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: var(--kf-erreur);
+    box-shadow: 0 0 0 1px var(--kf-erreur);
+    background-image: none;
+}
+
+.invalid-feedback {
+    font-size: 0.875rem;
+    color: var(--kf-erreur);
+}
+
+/* Texte d'aide sous un champ */
+.form-text {
+    font-size: 0.8125rem;   /* 13px */
+    color: var(--kf-texte-second);
+}
+
+/* Cases à cocher — vert canard, cible 20px */
+.form-check-input {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-color: var(--kf-bordure-champ);
+}
+
+.form-check-input:checked {
+    background-color: var(--kf-primaire);
+    border-color: var(--kf-primaire);
+}
+
+/* ------------------------------------------------------------
+   Alertes — fond pâle, bordure, texte foncé de la même famille
+   ------------------------------------------------------------ */
+.alert {
+    border-radius: var(--kf-rayon);
+    padding: 0.875rem 1rem; /* 14px 16px */
+    font-size: 0.9375rem;   /* 15px */
+}
+
+.alert-success { background-color: var(--kf-succes-fond); border-color: #B7DFC5; color: var(--kf-succes); }
+.alert-danger  { background-color: var(--kf-erreur-fond); border-color: #F4C3BD; color: var(--kf-erreur); }
+.alert-warning { background-color: var(--kf-alerte-fond); border-color: #F6C9A6; color: var(--kf-alerte); }
+.alert-info    { background-color: var(--kf-info-fond);   border-color: #C3D5F8; color: var(--kf-info); }
+
+.alert a {
+    color: inherit;
+}
+
+/* ------------------------------------------------------------
+   Badges de statut — pastille + libellé, forme pilule
+   ------------------------------------------------------------ */
+.badge-statut {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;          /* 6px */
+    height: 1.625rem;       /* 26px */
+    padding: 0 0.625rem;    /* 0 10px */
+    border-radius: 999px;
+    font-size: 0.8125rem;   /* 13px */
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* Pastille de couleur devant le libellé */
+.badge-statut::before {
+    content: '';
+    width: 0.4375rem;       /* 7px */
+    height: 0.4375rem;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+/* Familles de couleurs d'état */
+.badge-succes { background-color: var(--kf-succes-fond); color: var(--kf-succes); }
+.badge-alerte { background-color: var(--kf-alerte-fond); color: var(--kf-alerte); }
+.badge-erreur { background-color: var(--kf-erreur-fond); color: var(--kf-erreur); }
+.badge-info   { background-color: var(--kf-info-fond);   color: var(--kf-info); }
+.badge-neutre { background-color: var(--kf-neutre-fond); color: var(--kf-neutre); }
+
+.badge-succes::before { background-color: var(--kf-succes-point); }
+.badge-alerte::before { background-color: var(--kf-alerte-point); }
+.badge-erreur::before { background-color: var(--kf-erreur-point); }
+.badge-info::before   { background-color: var(--kf-info-point); }
+.badge-neutre::before { background-color: var(--kf-neutre-point); }
+
+/* Correspondance des statuts métier :
+   Comptes     — En attente = alerte, Actif = succès, Bloqué = erreur, Refusé = neutre
+   Fiches      — Active = succès, Inactive = neutre
+   Formations  — En préparation = info, Active = succès, Terminée = neutre */
+
+/* Anciens noms de classes — conservés pour compatibilité (formations) */
+.badge-draft   { background-color: var(--kf-info-fond)   !important; color: var(--kf-info)   !important; }
+.badge-ongoing { background-color: var(--kf-succes-fond) !important; color: var(--kf-succes) !important; }
+.badge-closed  { background-color: var(--kf-neutre-fond) !important; color: var(--kf-neutre) !important; }
+
+/* ------------------------------------------------------------
+   Tableaux — bordure fine, en-tête gris clair, coins 12px
+   ------------------------------------------------------------ */
+.table {
+    --bs-table-color: var(--kf-texte);
+    --bs-table-hover-bg: var(--kf-fond-zone);
+    font-size: 0.9375rem;   /* 15px */
+    background-color: var(--kf-blanc);
+    border: 1px solid var(--kf-bordure);
+    border-radius: var(--kf-rayon-carte);
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+}
+
+.table > :not(caption) > * > * {
+    padding: 0.75rem 1rem;  /* 12px 16px */
+    border-bottom-color: var(--kf-bordure);
+    vertical-align: middle;
+}
+
 .table thead th {
-    /* En-tête de tableau avec fond léger */
-    background-color: var(--kf-body-bg);
-    font-size: 0.75rem;     /* 12px */
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #6c757d;
-    border-bottom: 0.125rem solid #dee2e6; /* 2px */
+    background-color: var(--kf-fond-zone);
+    font-size: 0.8125rem;   /* 13px */
+    font-weight: 500;
+    color: var(--kf-texte-second);
+    border-bottom: 1px solid var(--kf-bordure);
 }
 
-.table tbody tr:hover {
-    /* Survol des lignes avec couleur teal légère */
-    background-color: var(--kf-teal-light);
+.table tbody tr:last-child > * {
+    border-bottom: 0;
 }
 
 /* ------------------------------------------------------------
-   Badges de statut — formations
-   ------------------------------------------------------------ */
-
-/* Statut : En préparation */
-.badge-draft {
-    background-color: #f0f0f0 !important;
-    color: #666666 !important;
-}
-
-/* Statut : En cours */
-.badge-ongoing {
-    background-color: var(--kf-teal-light) !important;
-    color: var(--kf-teal-dark) !important;
-}
-
-/* Statut : Terminée */
-.badge-closed {
-    background-color: var(--kf-amber-light) !important;
-    color: var(--kf-amber) !important;
-}
-
-/* ------------------------------------------------------------
-   Cartes — surcharge Bootstrap card
+   Cartes — fond blanc, bordure fine, coins 12px, sans ombre forte
    ------------------------------------------------------------ */
 .card {
-    border: 0.0625rem solid #e9ecef;  /* 1px */
-    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-    border-radius: var(--bs-border-radius-lg);
+    border: 1px solid var(--kf-bordure);
+    border-radius: var(--kf-rayon-carte);
+    box-shadow: none;
 }
 
 .card-header {
-    background-color: #ffffff;
-    border-bottom: 0.0625rem solid #e9ecef; /* 1px */
-    font-weight: 600;
-    font-size: 0.9375rem; /* 15px */
-    padding: 1rem 1.25rem;
+    background-color: var(--kf-blanc);
+    border-bottom: 1px solid var(--kf-bordure);
+    font-size: 1.125rem;    /* 18px */
+    font-weight: 500;
+    padding: 1rem 1.5rem;   /* 16px 24px */
+}
+
+.card-body {
+    padding: 1.5rem;        /* 24px */
 }
 
 /* Carte statistique — tableau de bord */
 .stat-card {
-    border-radius: var(--bs-border-radius-lg);
-    padding: 1.25rem;     /* 20px */
-    background-color: #ffffff;
-    border: 0.0625rem solid #e9ecef; /* 1px */
-    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-    transition: box-shadow 0.2s ease;
-}
-
-.stat-card:hover {
-    box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+    border-radius: var(--kf-rayon-carte);
+    padding: 1.5rem;        /* 24px */
+    background-color: var(--kf-blanc);
+    border: 1px solid var(--kf-bordure);
 }
 
 /* Icône dans les cartes statistiques */
 .stat-icon {
-    width: 3rem;          /* 48px */
-    height: 3rem;         /* 48px */
-    border-radius: var(--bs-border-radius);
+    width: 3rem;            /* 48px */
+    height: 3rem;
+    border-radius: var(--kf-rayon);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.4rem;
+    font-size: 1.375rem;
     flex-shrink: 0;
 }
 
-.stat-icon.teal  { background-color: var(--kf-teal-light); color: var(--kf-teal-dark); }
-.stat-icon.amber { background-color: var(--kf-amber-light); color: var(--kf-amber); }
+.stat-icon.primaire,
+.stat-icon.teal   { background-color: var(--kf-teinte);      color: var(--kf-primaire); }
+.stat-icon.accent,
+.stat-icon.amber  { background-color: var(--kf-alerte-fond); color: var(--kf-alerte); }
 
 .stat-value {
-    font-size: 1.875rem;  /* 30px */
-    font-weight: 700;
-    color: #1a1a2e;
+    font-family: var(--kf-police-mono);
+    font-size: 2rem;        /* 32px */
+    font-weight: 500;
+    color: var(--kf-texte);
     line-height: 1;
 }
 
 .stat-label {
-    font-size: 0.8rem;    /* ~13px */
-    color: #6c757d;
-    margin-top: 0.125rem; /* 2px */
+    font-size: 0.875rem;    /* 14px */
+    color: var(--kf-texte-second);
+    margin-top: 0.25rem;    /* 4px */
 }
 
 /* ------------------------------------------------------------
-   Sidebar — non géré par Bootstrap
+   En-tête — barre blanche avec logo et utilisateur connecté
+   ------------------------------------------------------------ */
+.topbar {
+    background-color: var(--kf-blanc);
+    border-bottom: 1px solid var(--kf-bordure);
+    height: var(--kf-topbar-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0 2rem;        /* 0 32px */
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.topbar-title {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--kf-texte);
+}
+
+/* Bouton menu (burger) — mobile uniquement */
+.topbar-toggle {
+    display: none;
+    width: var(--kf-champ-h);
+    height: var(--kf-champ-h);
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: 0;
+    border-radius: var(--kf-rayon);
+    color: var(--kf-texte);
+    font-size: 1.375rem;
+    cursor: pointer;
+}
+
+.topbar-toggle:hover {
+    background-color: var(--kf-fond-zone);
+}
+
+/* Logo et nom de l'application */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;           /* 12px */
+    font-size: 1.375rem;    /* 22px */
+    font-weight: 700;
+    color: var(--kf-texte);
+    text-decoration: none;
+}
+
+.brand img {
+    width: 2.5rem;          /* 40px */
+    height: 2.5rem;
+}
+
+.brand:hover {
+    color: var(--kf-texte);
+}
+
+/* ------------------------------------------------------------
+   Menu latéral — fond blanc, lien actif teinté avec repère
    ------------------------------------------------------------ */
 .sidebar {
-    width: var(--kf-sidebar-w);         /* 15rem = 240px */
-    background-color: var(--kf-sidebar-bg);
-    color: var(--kf-sidebar-text);
+    width: var(--kf-sidebar-w);
+    background-color: var(--kf-blanc);
+    border-right: 1px solid var(--kf-bordure);
     position: fixed;
-    top: 0;
+    top: var(--kf-topbar-h);
     left: 0;
-    height: 100vh;
+    bottom: 0;
     z-index: 1030;
     display: flex;
     flex-direction: column;
@@ -229,127 +536,120 @@ a:hover {
     transition: transform 0.3s ease;
 }
 
-/* Logo dans la sidebar */
+/* Logo dans le menu — utilisé seulement dans le tiroir mobile */
 .sidebar-logo {
-    display: flex;
+    display: none;
     align-items: center;
-    gap: 0.625rem;          /* 10px */
-    padding: 1.375rem 1.25rem; /* 22px 20px */
-    border-bottom: 0.0625rem solid rgba(255,255,255,0.08);
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--kf-bordure);
     text-decoration: none;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--kf-texte);
 }
 
 .sidebar-logo img {
-    width: 2.25rem;         /* 36px */
-    height: 2.25rem;        /* 36px */
-    border-radius: 0.5rem;  /* 8px */
+    width: 2.25rem;
+    height: 2.25rem;
 }
 
 .sidebar-logo span {
-    font-family: var(--kf-font-display);
-    font-size: 1.3rem;      /* ~21px */
-    color: #ffffff;
+    font-family: var(--kf-police);
+    color: var(--kf-texte);
 }
 
-/* Navigation dans la sidebar */
 .sidebar-nav {
-    padding: 0.75rem 0;     /* 12px */
+    padding: 1.5rem 0.75rem; /* 24px 12px */
     flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
 }
 
-/* Label de groupe de navigation */
+/* Libellé de groupe de navigation */
 .nav-group-label {
-    font-size: 0.65rem;     /* ~10px */
-    font-weight: 600;
+    font-size: 0.75rem;     /* 12px */
+    font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: rgba(255,255,255,0.25);
-    padding: 0.875rem 1.25rem 0.25rem; /* 14px 20px 4px */
+    letter-spacing: 0.06em;
+    color: var(--kf-texte-second);
+    padding: 1rem 0.75rem 0.25rem;
 }
 
-/* Lien de navigation dans la sidebar */
+/* Lien du menu */
 .sidebar .nav-link {
     display: flex;
     align-items: center;
     gap: 0.75rem;           /* 12px */
-    padding: 0.625rem 1.25rem; /* 10px 20px */
-    color: var(--kf-sidebar-text);
-    font-size: 0.875rem;    /* 14px */
+    min-height: var(--kf-champ-h);
+    padding: 0 0.75rem;     /* 0 12px */
+    border-radius: var(--kf-rayon);
+    color: var(--kf-texte);
+    font-size: 0.9375rem;   /* 15px */
     font-weight: 400;
-    border-radius: 0;
-    transition: all 0.2s ease;
-    position: relative;
+    transition: background-color 0.15s ease;
+}
+
+.sidebar .nav-link i {
+    width: 1.25rem;
+    text-align: center;
+    color: var(--kf-texte-second);
 }
 
 .sidebar .nav-link:hover {
-    color: #ffffff;
-    background-color: rgba(255,255,255,0.06);
+    background-color: var(--kf-fond-zone);
+    color: var(--kf-texte);
 }
 
-/* Lien actif dans la sidebar */
-.sidebar .nav-link.active {
-    color: #ffffff;
-    background-color: rgba(13,110,110,0.35);
-    font-weight: 600;
+/* Lien actif — fond teinté, texte foncé, repère vertical à gauche */
+.sidebar .nav-link.active,
+.sidebar .nav-link[aria-current="page"] {
+    background-color: var(--kf-teinte);
+    color: var(--kf-primaire-fonce);
+    font-weight: 500;
+    box-shadow: inset 3px 0 0 var(--kf-primaire);
 }
 
-/* Barre verticale teal sur le lien actif */
-.sidebar .nav-link.active::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    height: 100%;
-    width: 0.1875rem;       /* 3px */
-    background-color: var(--kf-teal-medium);
-    border-radius: 0 0.125rem 0.125rem 0; /* 0 2px 2px 0 */
+.sidebar .nav-link.active i,
+.sidebar .nav-link[aria-current="page"] i {
+    color: var(--kf-primaire);
 }
 
-/* Icônes Bootstrap Icons dans les liens */
-.sidebar .nav-link i {
-    width: 1.125rem;        /* 18px */
-    text-align: center;
-    opacity: 0.75;
-}
-
-.sidebar .nav-link.active i {
-    opacity: 1;
-}
-
-/* Séparateur dans la sidebar */
+/* Séparateur dans le menu */
 .sidebar-divider {
-    height: 0.0625rem;      /* 1px */
-    background-color: rgba(255,255,255,0.08);
-    margin: 0.375rem 1.25rem; /* 6px 20px */
+    height: 1px;
+    background-color: var(--kf-bordure);
+    margin: 0.5rem 0.75rem;
 }
 
-/* Zone utilisateur en bas de la sidebar */
+/* Zone utilisateur en bas du menu */
 .sidebar-user {
-    padding: 0.875rem 1.25rem; /* 14px 20px */
-    border-top: 0.0625rem solid rgba(255,255,255,0.08);
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--kf-bordure);
     display: flex;
     align-items: center;
-    gap: 0.625rem;          /* 10px */
+    gap: 0.75rem;
 }
 
 /* Avatar initiales utilisateur */
 .sidebar-avatar {
-    width: 2.125rem;        /* 34px */
-    height: 2.125rem;       /* 34px */
+    width: 2.25rem;         /* 36px */
+    height: 2.25rem;
     border-radius: 50%;
-    background-color: var(--kf-teal-dark);
+    background-color: var(--kf-primaire);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
-    font-size: 0.8rem;
-    font-weight: 700;
+    color: var(--kf-blanc);
+    font-size: 0.875rem;
+    font-weight: 500;
     flex-shrink: 0;
 }
 
 .sidebar-user-name {
-    font-size: 0.875rem;    /* 14px */
-    color: #ffffff;
+    font-size: 0.875rem;
+    color: var(--kf-texte);
     font-weight: 500;
     white-space: nowrap;
     overflow: hidden;
@@ -357,169 +657,176 @@ a:hover {
 }
 
 .sidebar-user-role {
-    font-size: 0.72rem;     /* ~11.5px */
-    color: rgba(255,255,255,0.35);
+    font-size: 0.8125rem;
+    color: var(--kf-texte-second);
 }
 
-/* Bouton déconnexion */
+/* Lien de déconnexion */
 .sidebar-logout {
-    color: rgba(255,255,255,0.35);
-    transition: color 0.2s ease;
-    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: var(--kf-champ-h);
+    color: var(--kf-primaire);
+    text-decoration: underline;
+    text-underline-offset: 0.1875rem;
 }
 
 .sidebar-logout:hover {
-    color: #ff6b6b;
+    color: var(--kf-primaire-fonce);
 }
 
 /* ------------------------------------------------------------
-   Layout principal — contenu à droite de la sidebar
+   Mise en page principale — contenu à droite du menu
    ------------------------------------------------------------ */
 .main-content {
-    /* Décalage égal à la largeur de la sidebar */
-    margin-left: var(--kf-sidebar-w); /* 15rem */
-    min-height: 100vh;
+    margin-left: var(--kf-sidebar-w);
+    min-height: calc(100vh - var(--kf-topbar-h));
     display: flex;
     flex-direction: column;
 }
 
-/* Topbar — barre du haut */
-.topbar {
-    background-color: #ffffff;
-    border-bottom: 0.0625rem solid #e9ecef; /* 1px */
-    height: 3.875rem;       /* 62px */
-    display: flex;
-    align-items: center;
-    padding: 0 1.5rem;      /* 0 24px */
-    position: sticky;
-    top: 0;
-    z-index: 1020;
-    justify-content: space-between;
-}
-
-.topbar-title {
-    font-size: 1rem;        /* 16px */
-    font-weight: 600;
-    color: #1a1a2e;
-}
-
-/* Bouton hamburger — mobile uniquement */
-.topbar-toggle {
-    display: none;
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: #1a1a2e;
-    font-size: 1.2rem;
-    padding: 0.25rem 0.5rem; /* 4px 8px */
-}
-
 /* Zone de contenu des pages */
 .page-content {
-    padding: 1.5rem;        /* 24px */
+    padding: 1.5rem 2rem 2rem; /* 24px 32px 32px */
     flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
 }
 
-/* Titre de page avec police display */
+/* Fil d'Ariane */
+.breadcrumb {
+    font-size: 0.875rem;
+    margin-bottom: 0;
+}
+
+.breadcrumb-item.active {
+    color: var(--kf-texte-second);
+}
+
+/* Titre et sous-titre de page */
 .page-title {
-    font-family: var(--kf-font-display);
-    font-size: 1.5rem;      /* 24px */
-    color: #1a1a2e;
-    margin-bottom: 0.125rem; /* 2px */
+    font-family: var(--kf-police);
+    font-size: 2rem;        /* 32px */
+    line-height: 2.5rem;
+    font-weight: 700;
+    color: var(--kf-texte);
+    margin-bottom: 0.25rem;
 }
 
 .page-subtitle {
-    font-size: 0.875rem;    /* 14px */
-    color: #6c757d;
+    font-size: 1rem;
+    color: var(--kf-texte-second);
 }
 
-/* ------------------------------------------------------------
-   Page login et register — sans sidebar
-   ------------------------------------------------------------ */
-.login-page {
-    min-height: 100vh;
-    background: linear-gradient(135deg, #0f2027 0%, #0d6e6e 60%, #2a9d8f 100%);
+/* Pied de page — liens légaux */
+.app-footer {
+    min-height: 3.5rem;     /* 56px */
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 1.5rem;        /* 24px */
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0.5rem 1rem;
+    background-color: var(--kf-blanc);
+    border-top: 1px solid var(--kf-bordure);
+    font-size: 0.875rem;
+}
+
+/* ------------------------------------------------------------
+   Pages d'authentification — fond gris clair, carte blanche centrée
+   (connexion, inscription, mot de passe perdu, réinitialisation)
+   ------------------------------------------------------------ */
+.login-page {
+    min-height: 100vh;
+    background-color: var(--kf-fond-zone);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1rem;     /* 48px 16px */
 }
 
 .login-card {
     width: 100%;
-    max-width: 29.75rem;
-    background-color: #ffffff;
-    border-radius: var(--bs-border-radius-xl);
-    padding: 2.25rem;       /* 36px */
-    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    max-width: 27.5rem;     /* 440px */
+    background-color: var(--kf-blanc);
+    border: 1px solid var(--kf-bordure);
+    border-radius: var(--kf-rayon-carte);
+    padding: 2rem;          /* 32px */
 }
 
+/* Largeur étendue pour l'inscription — plus de champs */
+.login-card--wide {
+    max-width: 32.5rem;     /* 520px */
+}
+
+/* Logo, nom et sous-titre en tête de carte */
 .login-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
-    margin-bottom: 1.75rem; /* 28px */
+    margin-bottom: 1.5rem;  /* 24px */
 }
 
 .login-brand img {
-    width: 5.625rem;        /* 90px */
-    height: 5.625rem;       /* 90px */
+    width: 4rem;            /* 64px */
+    height: 4rem;
     margin-bottom: 0.75rem; /* 12px */
 }
 
 .login-brand h1 {
-    font-family: var(--kf-font-display);
+    font-family: var(--kf-police);
     font-size: 1.75rem;     /* 28px */
-    color: var(--kf-teal-dark);
+    line-height: 2.25rem;
+    font-weight: 700;
+    color: var(--kf-texte);
+    margin-bottom: 0.25rem;
 }
 
 .login-brand p {
-    font-size: 0.875rem;    /* 14px */
-    color: #6c757d;
+    font-size: 1rem;
+    color: var(--kf-texte-second);
+    margin-bottom: 0;
 }
 
-/* Lien bas de page login */
+/* Bouton principal de la carte — 48px de haut, pleine largeur */
+.login-card .btn {
+    min-height: 3rem;       /* 48px */
+    font-size: 0.9375rem;
+}
+
+/* Liens sous le formulaire */
 .login-footer-link {
     text-align: center;
-    margin-top: 1.25rem;    /* 20px */
-    font-size: 0.7rem;
-    color: #6c757d;
+    margin-top: 1rem;
+    font-size: 0.875rem;    /* 14px */
+    color: var(--kf-texte-second);
 }
 
 .login-footer-link a {
-    color: var(--kf-amber);
-    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--kf-champ-h);
+    color: var(--kf-primaire);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.1875rem;
 }
 
-/* Taille de police des labels et champs — formulaires login et register */
-.login-card .form-label {
-    font-size: 0.8rem;      /* 14.4px */
+.login-footer-link a:hover {
+    color: var(--kf-primaire-fonce);
 }
 
-.login-card .form-control {
-    font-size: 0.8rem;      /* 14.4px */
-}
-
-.login-card .form-text {
-    font-size: 0.7rem;
-    color:#ff6b6b
-}
-
-/* Taille des boutons dans la carte login/register/forgot */
-.login-card .btn {
-    font-size: 0.9rem;
-}
-
-/* Largeur étendue pour la carte register — plus de champs */
-.login-card--wide {
-    max-width: 33.75rem;
-}
 /* ------------------------------------------------------------
-   Overlay sidebar — mobile uniquement
+   Voile derrière le menu — mobile uniquement
    ------------------------------------------------------------ */
 .sidebar-overlay {
     display: none;
     position: fixed;
     inset: 0;
-    background-color: rgba(0,0,0,0.5);
+    background-color: rgba(19, 40, 43, 0.5);
     z-index: 1029;
 }
 
@@ -528,32 +835,66 @@ a:hover {
 }
 
 /* ------------------------------------------------------------
-   RESPONSIVE — Mobile (max 48rem = 768px)
+   Responsive — mobile (max 48rem = 768px)
    ------------------------------------------------------------ */
 @media (max-width: 48rem) {
 
-    /* Sidebar cachée sur mobile */
-    .sidebar {
-        transform: translateX(-100%);
+    /* En-tête compact */
+    .topbar {
+        height: 3.5rem;     /* 56px */
+        padding: 0 0.5rem;
     }
 
-    /* Sidebar ouverte via JS */
+    /* Menu transformé en tiroir caché à gauche */
+    .sidebar {
+        top: 0;
+        width: 17.5rem;     /* 280px */
+        transform: translateX(-100%);
+        box-shadow: 0 8px 24px rgba(19, 40, 43, 0.18);
+    }
+
+    /* Menu ouvert via JS */
     .sidebar.show {
         transform: translateX(0);
     }
 
-    /* Contenu prend toute la largeur */
+    .sidebar-logo {
+        display: flex;
+    }
+
+    /* Contenu sur toute la largeur */
     .main-content {
         margin-left: 0;
     }
 
-    /* Bouton hamburger visible */
+    /* Bouton burger visible */
     .topbar-toggle {
-        display: block;
+        display: inline-flex;
     }
 
-    /* Padding réduit sur mobile */
+    /* Marges réduites */
     .page-content {
-        padding: 1rem;      /* 16px */
+        padding: 1rem;
+    }
+
+    .page-title {
+        font-size: 1.5rem;
+        line-height: 2rem;
+    }
+
+    .login-card {
+        padding: 1.5rem;
+    }
+}
+
+/* ------------------------------------------------------------
+   Réduction des animations si demandée par l'utilisateur
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
     }
 }

@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-// KRÖFORMA — auth/register.php
+// KROFORMA — auth/register.php
 // Page d'inscription d'un nouveau formateur
 // ============================================================
 
@@ -81,18 +81,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <!-- Favicon et icône mobile -->
     <link rel="icon" type="image/png" href="../assets/img/logo_kroforma_180x180.png">
     <link rel="apple-touch-icon" href="../assets/img/logo_kroforma_180x180.png">
-    <title>Créer un compte — Kröforma</title>
+    <title>Créer un compte — Kroforma</title>
 
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <!-- Kröforma personnalisations -->
+    <!-- Kroforma personnalisations -->
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
 
-    <!-- Page register — même fond dégradé que login -->
+    <!-- Page register — même fond gris clair que login -->
     <div class="login-page">
 
         <!-- Carte blanche du formulaire — élargie à 33.75rem pour register -->
@@ -100,8 +100,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <!-- Logo et titre -->
             <div class="login-brand">
-                <img src="../assets/img/logo_kroforma_180x180.png" alt="Logo Kröforma">
-                <h1>Kröforma</h1>
+                <img src="../assets/img/logo_kroforma_180x180.png" alt="Logo Kroforma">
+                <h1>Kroforma</h1>
                 <p>Créer votre compte formateur</p>
             </div>
 

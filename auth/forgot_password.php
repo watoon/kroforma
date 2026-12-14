@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-// KRÖFORMA — auth/forgot_password.php
+// KROFORMA — auth/forgot_password.php
 // Page de demande de réinitialisation du mot de passe
 //
 // Flux :
@@ -95,7 +95,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             //   $mail = new PHPMailer();
             //   $mail->setFrom('noreply@kroforma.fr');
             //   $mail->addAddress($email);
-            //   $mail->Subject = 'Réinitialisation de votre mot de passe Kröforma';
+            //   $mail->Subject = 'Réinitialisation de votre mot de passe Kroforma';
             //   $mail->Body = "Cliquez ici : " . $lien_demo;
             //   $mail->send();
             // --------------------------------------------------
@@ -116,27 +116,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <!-- Favicon et icône mobile -->
     <link rel="icon" type="image/png" href="../assets/img/logo_kroforma_180x180.png">
     <link rel="apple-touch-icon" href="../assets/img/logo_kroforma_180x180.png">
-    <title>Mot de passe perdu — Kröforma</title>
+    <title>Mot de passe perdu — Kroforma</title>
 
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <!-- Kröforma personnalisations -->
+    <!-- Kroforma personnalisations -->
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
 
-    <!-- Fond dégradé teal — même mise en page que login.php -->
+    <!-- Fond gris clair de la charte — même mise en page que login.php -->
     <div class="login-page">
 
         <!-- Carte blanche du formulaire -->
         <div class="login-card">
 
-            <!-- Logo et titre Kröforma -->
+            <!-- Logo et titre Kroforma -->
             <div class="login-brand">
-                <img src="../assets/img/logo_kroforma_180x180.png" alt="Logo Kröforma">
-                <h1>Kröforma</h1>
+                <img src="../assets/img/logo_kroforma_180x180.png" alt="Logo Kroforma">
+                <h1>Kroforma</h1>
                 <p>Réinitialisation du mot de passe</p>
             </div>
 
@@ -170,7 +170,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <form method="POST" action="">
 
                     <!-- Instruction utilisateur -->
-                    <p class="text-muted mb-3" style="font-size: 0.875rem;">
+                    <p class="text-muted mb-3">
                         Saisissez votre adresse email. Vous recevrez un lien pour choisir un nouveau mot de passe.
                     </p>
 

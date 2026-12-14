@@ -1,1 +1,1 @@
-// Kröforma — JavaScript minimal
+// Kroforma — JavaScript minimal

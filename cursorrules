@@ -1,5 +1,5 @@
 # ============================================================
-# .cursorrules — Projet Kröforma
+# .cursorrules — Projet Kroforma
 # Application web pour formateurs indépendants
 # RNCP37873 — Concepteur Développeur d'Applications
 # ============================================================
@@ -8,7 +8,7 @@
 # IDENTITÉ DU PROJET
 # ------------------------------------------------------------
 
-# Kröforma est une application web destinée aux formateurs indépendants.
+# Kroforma est une application web destinée aux formateurs indépendants.
 # Elle centralise la gestion des clients, des formations et des stagiaires,
 # et intègre un agent IA qui génère automatiquement les programmes pédagogiques.
 #
@@ -28,6 +28,35 @@
 # - Export PDF : Bibliothèque DOMPDF
 # - Versioning : Git + GitHub
 # - Déploiement : Vercel ou serveur existant
+
+# ------------------------------------------------------------
+# CHARTE GRAPHIQUE v2 — À RESPECTER SUR CHAQUE ÉCRAN
+# ------------------------------------------------------------
+
+# Nom : "Kroforma" (sans accent sur le o)
+# Logo : assets/img/logo_kroforma_180x180.png
+# Feuille de style : assets/css/style.css (variables --kf-*) — ne pas coder de couleur en dur
+#
+# Couleurs :
+# - Primaire         #09676C  (boutons, liens, sélection)
+# - Primaire foncé   #0B4F53  (survol, état actif)
+# - Secondaire       #20998C  (aplats, pictogrammes — jamais de petit texte)
+# - Accent           #ED6D10  (texte foncé #13282B dessus — jamais blanc)
+# - Texte            #13282B  / texte secondaire #5B6B6E
+# - Bordures         #DADDE0  / bordure des champs #7A8791
+# - Fond de zone     #F4F6F7
+#
+# Typographie : Roboto (interface) — Roboto Mono (chiffres, dates, références)
+# Arrondis : 6px boutons et champs — 12px cartes et tableaux
+# Espacements : grille de 8px — cibles cliquables de 44px minimum
+# Accessibilité : contrastes WCAG 2.1 AA, focus clavier visible, liens soulignés
+#
+# Badges de statut (classe .badge-statut + couleur) :
+# - Comptes    : En attente = .badge-alerte, Actif = .badge-succes,
+#                Bloqué = .badge-erreur, Refusé = .badge-neutre
+# - Fiches     : Active = .badge-succes, Inactive = .badge-neutre
+# - Formations : En préparation = .badge-info, Active = .badge-succes,
+#                Terminée = .badge-neutre
 
 # ------------------------------------------------------------
 # ARCHITECTURE 3 COUCHES — STRICTEMENT SÉPARÉE

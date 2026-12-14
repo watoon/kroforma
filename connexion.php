@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-// KRÖFORMA — connexion.php
+// KROFORMA — connexion.php
 // Fichier de connexion à la base de données via PDO
 // Inclus sur chaque page avec : require 'connexion.php';
 // ============================================================
