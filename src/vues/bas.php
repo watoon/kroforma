@@ -6,7 +6,7 @@
     </main>
 <?php endif; ?>
     <footer class="pied">
-        <a href="#">Mentions légales</a> · <a href="#">Politique de confidentialité (RGPD)</a>
+        <a href="index.php?page=legal&action=mentions">Mentions légales</a> · <a href="index.php?page=legal&action=confidentialite">Politique de confidentialité (RGPD)</a>
     </footer>
 </body>
 </html>

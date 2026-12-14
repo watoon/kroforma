@@ -22,7 +22,7 @@ $estAdmin   = ($_SESSION['role'] ?? '') === 'ADMIN';
 
 <?php if (!$avecMenu): ?>
     <!-- Écrans visiteur : pas de menu, juste le logo centré -->
-    <main class="page-visiteur">
+    <main class="page-visiteur<?= !empty($pageLarge) ? ' page-visiteur-large' : '' ?>">
         <img src="img/logo.png" alt="Logo Kroforma" class="logo-centre">
 <?php else: ?>
     <!-- Case à cocher invisible : elle ouvre et ferme le menu burger en mobile, sans JavaScript -->

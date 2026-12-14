@@ -69,6 +69,7 @@ a:hover { color: var(--vert-canard-fonce); }
 
 /* 4. Écrans visiteur (connexion, demande de compte) */
 .page-visiteur { max-width: 480px; margin: 48px auto; padding: 0 16px; }
+.page-visiteur-large { max-width: 760px; }   /* pages légales lues sans être connecté */
 .logo-centre { display: block; width: 72px; margin: 0 auto 24px; }
 
 /* 5. Cartes et grilles */

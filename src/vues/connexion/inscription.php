@@ -32,6 +32,8 @@
                 <input type="checkbox" name="rgpd" value="1" required>
                 J'accepte la politique de confidentialité
             </label>
+            <!-- Consentement ÉCLAIRÉ : le visiteur peut lire le texte avant de cocher (nouvel onglet, le formulaire reste rempli) -->
+            <p class="discret"><a href="index.php?page=legal&action=confidentialite" target="_blank" rel="noopener">Lire la politique de confidentialité</a> (nouvel onglet)</p>
 
             <button type="submit" class="bouton bouton-principal bouton-large">Envoyer la demande</button>
         </form>

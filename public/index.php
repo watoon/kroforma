@@ -44,6 +44,7 @@ $routes = [
     'accueil'    => ['AccueilControleur',   ['afficher']],
     'profil'     => ['ProfilControleur',    ['afficher']],
     'aide'       => ['AideControleur',      ['afficher']],
+    'legal'      => ['LegalControleur',     ['mentions', 'confidentialite']],
     'catalogue'  => ['CatalogueControleur', ['lister', 'ajouter', 'modifier', 'desactiver', 'activer']],
     'clients'    => ['ClientControleur',    ['lister', 'ajouter', 'modifier']],
     'formations' => ['FormationControleur', ['lister', 'creer', 'afficher', 'supprimer', 'validerFormation','rouvrir', 'emargement',
