@@ -1,3 +1,0 @@
-<?php
-// Enregistrement des présences
-?>

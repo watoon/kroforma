@@ -1,3 +1,0 @@
-<?php
-// Liste des stagiaires
-?>

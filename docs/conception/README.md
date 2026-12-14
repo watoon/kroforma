@@ -18,4 +18,4 @@ Dossier de sauvegarde des livrables de conception préparés pour la soutenance 
 
 ## Charte appliquée au code
 
-La charte v2 est appliquée dans `assets/css/style.css` (variables `--kf-*`). Le résumé de la charte se trouve aussi dans `cursorrules`.
+La charte est appliquée dans `public/css/style.css` et, pour les PDF, dans `src/vues/pdf/`.

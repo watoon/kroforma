@@ -1,0 +1,5 @@
+# Sécurité (Apache / XAMPP) : seul le dossier public/ doit être accessible.
+# On bloque les fichiers sensibles placés à la racine du projet.
+<FilesMatch "^(\.env|\.env\.example|kroforma\.sql|composer\.(json|lock)|README\.md)$">
+    Require all denied
+</FilesMatch>

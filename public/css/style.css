@@ -1,0 +1,269 @@
+/* =====================================================================
+   KROFORMA – feuille de style
+   Elle applique la CHARTE GRAPHIQUE : couleurs, Roboto, arrondis,
+   espacements sur une base de 8 px. Version mobile en bas du fichier.
+   ===================================================================== */
+
+/* 1. Les couleurs de la charte, rangées dans des variables */
+:root {
+    --vert-canard: #09676C;        /* couleur principale : boutons, liens, menu actif */
+    --vert-canard-fonce: #0B4F53;  /* survol */
+    --vert-eau: #20998C;           /* accent secondaire */
+    --orange: #ED6D10;             /* accent : toujours avec du texte foncé */
+    --texte: #13282B;
+    --texte-secondaire: #5B6B6E;
+    --bordure: #DADDE0;
+    --fond: #F5F7F7;
+    --blanc: #FFFFFF;
+    --rouge: #B42318;
+    --arrondi: 6px;                /* boutons et champs */
+    --arrondi-carte: 12px;         /* cartes */
+}
+
+/* 2. Base */
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: 'Roboto', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--texte);
+    background: var(--fond);
+}
+h1 { font-size: 28px; margin: 0 0 16px; }
+h2 { font-size: 20px; margin: 0 0 16px; }
+h3 { font-size: 16px; margin: 16px 0 8px; }
+a  { color: var(--vert-canard); }
+a:hover { color: var(--vert-canard-fonce); }
+.mono { font-family: 'Roboto Mono', monospace; }
+.discret { color: var(--texte-secondaire); }
+.centre { text-align: center; }
+
+/* 3. En-tête, menu latéral, contenu (structure du zoning) */
+.entete {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; padding: 8px 24px;
+    background: var(--blanc); border-bottom: 1px solid var(--bordure);
+}
+.marque { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 20px; text-decoration: none; }
+.utilisateur { display: flex; gap: 16px; align-items: center; color: var(--texte-secondaire); }
+.mise-en-page { display: flex; min-height: calc(100vh - 110px); }
+.menu-lateral {
+    width: 220px; flex-shrink: 0; padding: 24px 16px;
+    background: var(--blanc); border-right: 1px solid var(--bordure);
+    display: flex; flex-direction: column; gap: 4px;
+}
+.menu-lateral a {
+    padding: 8px 16px; border-radius: var(--arrondi);
+    text-decoration: none; color: var(--texte);
+}
+.menu-lateral a:hover { background: var(--fond); }
+.menu-lateral a.actif { background: var(--vert-canard); color: var(--blanc); font-weight: 500; }
+.contenu { flex: 1; min-width: 0; padding: 24px 32px; }   /* toute la largeur disponible à droite du menu */
+.fil-ariane { font-size: 14px; color: var(--texte-secondaire); margin: 0 0 16px; }
+.pied { padding: 16px; text-align: center; font-size: 14px; color: var(--texte-secondaire); }
+
+/* Menu burger : caché sur grand écran */
+.menu-burger-case, .bouton-burger, .lien-mobile { display: none; }
+.fermer-menu { padding: 8px 16px; margin: 0 0 8px; color: var(--texte-secondaire); cursor: pointer; font-weight: 400; }
+
+/* 4. Écrans visiteur (connexion, demande de compte) */
+.page-visiteur { max-width: 480px; margin: 48px auto; padding: 0 16px; }
+.logo-centre { display: block; width: 72px; margin: 0 auto 24px; }
+
+/* 5. Cartes et grilles */
+.carte {
+    background: var(--blanc); border: 1px solid var(--bordure);
+    border-radius: var(--arrondi-carte); padding: 24px; margin-bottom: 24px;
+}
+.carte-etroite { max-width: 480px; margin: 0 auto; }
+.carte-moyenne { max-width: 720px; }
+.grille-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.grille-2 .carte { margin-bottom: 0; }
+.grille-2 + .carte, .carte + .grille-2 { margin-top: 24px; }
+.deux-colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.titre-page { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.titre-page h1 { margin: 0; }
+.ligne-liste {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 8px 0; border-bottom: 1px solid var(--bordure);
+}
+/* Les boutons d'une ligne gardent leur taille : c'est le texte qui passe à la ligne */
+.ligne-liste > .actions, .ligne-liste > .bouton, .ligne-liste > form { flex-shrink: 0; }
+.ligne-liste { flex-wrap: wrap; }                    /* manque de place : le bouton passe sous le texte */
+.ligne-liste > :first-child { flex: 1 1 180px; }     /* le texte garde au moins 180 px de large */
+.infos { display: grid; grid-template-columns: 160px 1fr; gap: 8px 16px; margin: 0; }
+.infos dt { color: var(--texte-secondaire); }
+.infos dd { margin: 0; }
+.sous-formulaire { margin-top: 16px; padding-top: 8px; border-top: 1px dashed var(--bordure); }
+
+/* 6. Formulaires */
+label { display: block; font-weight: 500; margin: 16px 0 4px; }
+input[type=text], input[type=email], input[type=password], input[type=number],
+input[type=date], input[type=search], input[type=tel], select, textarea {
+    width: 100%; padding: 8px 12px; font: inherit; color: var(--texte);
+    border: 1px solid var(--bordure); border-radius: var(--arrondi); background: var(--blanc);
+}
+input:focus, select:focus, textarea:focus, .bouton:focus-visible {
+    outline: 3px solid rgba(9, 103, 108, .3); border-color: var(--vert-canard);
+}
+/* Champ « fichier » (dépôt de la feuille signée) : zone large, bouton aux couleurs de la charte */
+.champ-fichier {
+    width: 100%; padding: 16px; font: inherit; color: var(--texte-secondaire); cursor: pointer;
+    border: 2px dashed var(--bordure); border-radius: var(--arrondi); background: var(--fond);
+    margin-bottom: 16px;
+}
+.champ-fichier:hover { border-color: var(--vert-canard); }
+.champ-fichier::file-selector-button {                 /* le bouton « Choisir un fichier » */
+    margin-right: 16px; padding: 8px 16px; font: inherit; font-weight: 500; cursor: pointer;
+    color: var(--vert-canard); background: var(--blanc);
+    border: 1px solid var(--vert-canard); border-radius: var(--arrondi);
+}
+.champ-fichier::file-selector-button:hover { background: #E6F2F2; }
+/* Aide : sommaire en haut de page (liens vers chaque partie) */
+.sommaire-aide { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.sommaire-aide a { padding: 4px 12px; border: 1px solid var(--bordure); border-radius: 999px; background: var(--blanc); text-decoration: none; }
+.carte ol, .carte ul { padding-left: 20px; }
+/* Émargement : listes simples du récapitulatif (dates, stagiaires) */
+.liste-simple { margin: 4px 0 0; padding-left: 20px; }
+/* Aperçu du fichier choisi, avant le dépôt */
+.apercu { margin-bottom: 16px; border: 1px solid var(--bordure); border-radius: var(--arrondi); overflow: hidden; }
+.apercu iframe { width: 100%; height: 420px; border: 0; display: block; }
+.apercu img { width: 100%; display: block; }
+.case { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; }
+.case input { margin-top: 4px; }
+fieldset { border: 1px solid var(--bordure); border-radius: var(--arrondi); margin: 16px 0; padding: 8px 16px 16px; }
+legend { font-weight: 500; padding: 0 4px; }
+.creneaux { margin: 16px 0 0; padding: 4px 16px 8px; display: flex; gap: 24px; align-items: center; }
+.creneaux .case { margin: 8px 0 0; white-space: nowrap; }
+/* Sélection des stagiaires : liste limitée en hauteur, avec ascenseur, sous le filtre par société */
+.liste-stagiaires { max-height: 280px; overflow-y: auto; }
+.liste-stagiaires .case[hidden] { display: none; }
+.compteur { margin: 8px 0 0; font-size: 14px; }
+/* Création de formation : on n'affiche que la partie du type choisi (catalogue ou sur mesure) */
+.formulaire-formation:has(input[value="catalogue"]:checked) .partie-sur-mesure,
+.formulaire-formation:has(input[value="sur_mesure"]:checked) .partie-catalogue { display: none; }
+.boutons { display: flex; gap: 8px; justify-content: flex-end; margin-top: 24px; }
+.recherche { margin-bottom: 16px; max-width: 560px; }
+.ligne-recherche { display: flex; flex-wrap: wrap; gap: 8px; }
+.ligne-recherche input { flex: 1 1 220px; }
+.ligne-recherche .bouton { white-space: nowrap; }
+
+/* 7. Boutons (principal, secondaire, danger) */
+.bouton {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 8px 16px; border-radius: var(--arrondi); border: 1px solid transparent;
+    font: inherit; font-weight: 500; text-decoration: none; cursor: pointer;
+}
+.bouton-principal { background: var(--vert-canard); color: var(--blanc); }
+.bouton-principal:hover { background: var(--vert-canard-fonce); color: var(--blanc); }
+.bouton-secondaire { background: var(--blanc); color: var(--vert-canard); border-color: var(--vert-canard); }
+.bouton-secondaire:hover { background: #E6F2F2; }
+.bouton-danger { background: var(--rouge); color: var(--blanc); }
+.bouton-danger:hover { background: #8E1B12; color: var(--blanc); }
+.bouton:disabled { background: var(--bordure); color: var(--texte-secondaire); border-color: var(--bordure); cursor: not-allowed; }
+.bouton.petit { padding: 4px 10px; font-size: 14px; white-space: nowrap; }   /* jamais coupé en deux lignes */
+.bouton-large { width: 100%; margin-top: 16px; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; }
+/* Dans un tableau, la cellule « Actions » reste une vraie cellule (bordure alignée) */
+.tableau td.actions { display: table-cell; white-space: nowrap; }   /* boutons côte à côte, sur une ligne */
+.tableau td.actions > * { display: inline-block; vertical-align: middle; margin: 2px 4px 2px 0; }
+.actions form, .boutons form { margin: 0; }
+
+/* 8. Badges de statut (une couleur par valeur des énumérations) */
+.badge {
+    display: inline-block; padding: 2px 10px; border-radius: 999px;
+    font-size: 13px; font-weight: 500; white-space: nowrap;
+}
+.badge-ACTIF, .badge-ACTIVE { background: #E3F4EF; color: #0B5A3C; }
+.badge-EN_ATTENTE           { background: #FDEBDC; color: #8A3A05; }   /* orange clair, texte foncé */
+.badge-BLOQUE, .badge-REFUSE { background: #FDE7E5; color: #8E1B12; }
+.badge-INACTIVE, .badge-TERMINEE { background: #ECEEEF; color: #3F4B4D; }
+.badge-EN_PREPARATION       { background: #E5F0FA; color: #134A7C; }
+
+/* Étapes : titre à gauche, pastille d'état à droite */
+.titre-etape { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pastille {
+    flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: var(--blanc);
+}
+.pastille-ok { background: #1E8E5A; }                 /* coche verte : étape terminée */
+.pastille-ko { background: var(--rouge); }            /* sens interdit : étape à compléter */
+.pastille-ko::before {                                /* la barre blanche du panneau */
+    content: ""; width: 12px; height: 3px; border-radius: 2px; background: var(--blanc);
+}
+
+/* 9. Messages (succès, erreur, information) */
+.message { padding: 12px 16px; border-radius: var(--arrondi); margin-bottom: 16px; border-left: 4px solid; }
+.message ul { margin: 4px 0 0; padding-left: 20px; }
+.message-succes { background: #E3F4EF; border-color: #1E8E5A; }
+.message-erreur { background: #FDE7E5; border-color: var(--rouge); }
+.message-info   { background: #E6F2F2; border-color: var(--vert-canard); }
+
+/* 10. Filtres */
+.filtres { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.filtre {
+    padding: 4px 14px; border: 1px solid var(--bordure); border-radius: 999px;
+    text-decoration: none; color: var(--texte); background: var(--blanc);
+}
+.filtre.actif { background: var(--vert-canard); color: var(--blanc); border-color: var(--vert-canard); }
+
+/* 11. Tableaux */
+.tableau { width: 100%; border-collapse: collapse; background: var(--blanc); border: 1px solid var(--bordure); border-radius: var(--arrondi-carte); overflow: hidden; }
+.tableau th, .tableau td { padding: 12px; text-align: left; border-bottom: 1px solid var(--bordure); vertical-align: middle; }
+.tableau th { background: #F0F4F4; font-size: 14px; color: var(--texte-secondaire); font-weight: 500; }
+
+/* 12. Fenêtre de confirmation */
+.fond-modal {
+    position: fixed; inset: 0; background: rgba(19, 40, 43, .55);
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.modal { background: var(--blanc); border-radius: var(--arrondi-carte); padding: 24px; max-width: 480px; width: 100%; }
+
+/* =====================================================================
+   VERSION MOBILE (écrans de moins de 768 px) – voir le zoning mobile
+   ===================================================================== */
+@media (max-width: 768px) {
+    .entete { padding: 8px 16px; }
+    .utilisateur a { display: none; }               /* la déconnexion passe dans le menu */
+    .bouton-burger { display: block; font-size: 24px; cursor: pointer; padding: 4px 8px; }
+
+    /* Le menu latéral devient un panneau qui s'ouvre quand la case est cochée */
+    .mise-en-page { display: block; }
+    .menu-lateral {
+        display: none; position: fixed; top: 0; left: 0; bottom: 0; width: 75%;
+        z-index: 10; box-shadow: 0 0 0 100vmax rgba(19, 40, 43, .5);
+    }
+    .menu-burger-case:checked ~ .mise-en-page .menu-lateral { display: flex; }
+    .lien-mobile { display: block; }
+
+    .contenu { padding: 16px; }
+    .fil-ariane { display: none; }                   /* masqué en mobile (zoning) */
+    h1 { font-size: 24px; }
+    .grille-2, .deux-colonnes { grid-template-columns: 1fr; }   /* les blocs s'empilent */
+    .titre-page .bouton { width: 100%; }
+    .infos { grid-template-columns: 1fr; }
+}
+
+/* =====================================================================
+   ÉCRANS MOYENS ET PETITS (moins de 1100 px : petit portable, tablette, mobile)
+   Les tableaux deviennent des cartes : plus de colonnes écrasées ni de boutons empilés.
+   ===================================================================== */
+@media (max-width: 1100px) {
+    /* Les tableaux deviennent des cartes empilées */
+    .tableau, .tableau tbody, .tableau tr, .tableau td { display: block; width: 100%; }
+    .tableau { border: none; background: none; }
+    .tableau thead { display: none; }
+    .tableau tr {
+        background: var(--blanc); border: 1px solid var(--bordure);
+        border-radius: var(--arrondi-carte); padding: 12px; margin-bottom: 12px;
+    }
+    .tableau td { border: none; padding: 4px 0; }
+    .tableau td::before {                              /* le nom de la colonne devant la valeur */
+        content: attr(data-label) " : "; color: var(--texte-secondaire); font-size: 14px;
+    }
+    .tableau td[data-label="Titre"]::before, .tableau td[data-label="Nom"]::before,
+    .tableau td[data-label="Actions"]::before { content: none; }
+    .tableau td.actions { display: flex; flex-wrap: wrap; white-space: normal; padding-top: 8px; }
+}

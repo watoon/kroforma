@@ -1,6 +1,21 @@
+# Accès à la base de données — secret, jamais sur GitHub
 .env
+
+# Dépendances Composer (DOMPDF) — recréées avec « composer install »
 vendor/
+
+# Journaux
 *.log
+
+# Feuilles signées déposées (données personnelles des stagiaires)
+stockage/feuilles/*
+!stockage/feuilles/.gitkeep
+
+# Cache des polices généré par DOMPDF
+stockage/polices/*
+!stockage/polices/.gitkeep
+
+# Fichiers système
 .DS_Store
 Thumbs.db
 .claude/

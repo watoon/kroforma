@@ -1,1 +1,0 @@
-// Kroforma — JavaScript minimal
