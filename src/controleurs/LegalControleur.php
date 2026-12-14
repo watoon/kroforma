@@ -12,14 +12,14 @@ class LegalControleur extends Controleur
 {
     /**
      * Informations de l'éditeur et de l'hébergeur, réunies à UN SEUL endroit.
-     * À compléter avant la mise en ligne : les deux pages les reprennent.
+     * Les deux pages les reprennent. L'hébergeur sera à indiquer lors d'une mise en ligne.
      */
     private const EDITEUR = [
-        'nom'         => '[Prénom Nom]',
+        'nom'         => 'Arnaud BLANCHE',
         'statut'      => "Projet réalisé dans le cadre du titre professionnel RNCP 37873 « Concepteur développeur d'applications »",
-        'email'       => '[adresse email de contact]',
-        'hebergeur'   => "[Nom de l'hébergeur]",
-        'hebergeurAdresse' => "[Adresse de l'hébergeur]",
+        'email'       => 'ablanche78@gmail.com',
+        'hebergeur'   => 'Aucun – application testée en local (XAMPP), non mise en ligne',
+        'hebergeurAdresse' => 'Sans objet',
         'miseAJour'   => '14/12/2026',
     ];
 
